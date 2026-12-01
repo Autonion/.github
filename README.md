@@ -1,46 +1,45 @@
-# 🧅 Autonion Ecosystem
+<h1>
+  <img src="assets/autonion-logo.png" width="28" alt="Autonion" />
+  Autonion Ecosystem
+</h1>
 
-**Autonion** is a comprehensive, cross-device AI-powered automation ecosystem designed to seamlessly bridge your Android device, Desktop OS, and Web Browser. Built on an **Offline-First, Cloud-Enhanced** architecture, Autonion leverages on-device ML, local LLMs, and seamless LAN connectivity for private, rapid execution, while optionally integrating with Cloud APIs for advanced reasoning and expanded capabilities.
+**Autonion** is a cross-device automation ecosystem bridging your Android device, Desktop OS, and Web Browser. Built on an **Offline-First, Cloud-Enhanced** architecture, core automations, on-device ML, and local inference run directly on your hardware, with optional Cloud API support for heavier reasoning tasks.
 
 ## 🚀 Core Components
 
-The ecosystem consists of four main modules that work in harmony:
+The ecosystem consists of four main modules that work together:
 
-### 1. 📱 [Automation Companion (Android App)](../Users/Guru/AndroidStudioProjects/AutomationCompanion/README.md)
-The brain and primary interface of the ecosystem. It is an offline-first, cloud-enhanced Android application that empowers users to create powerful automations natively on their phone.
-* **Key Features:** Omni-Chatbot with Langchain and RAG (supporting both local SLMs and Cloud APIs), Gesture Recording & Playback, Flow Automation, Screen Understanding via ML Kit, Semantic Automation, and Hardware Remote capabilities.
-* **Role:** Acts as the central command hub, processing natural language requests via its hybrid AI Engine (Local LLM or Cloud API) and routing them either to local Android execution or to the Desktop Agent.
+### 1. 📱 [Automation Companion (Android App)](https://github.com/Autonion/Automation-Companion/blob/master/README.md) · [Google Play](https://play.google.com/store/apps/details?id=com.autonion.automationcompanion)
+The mobile app and primary control hub of the ecosystem—running automations on Android 7.0+ without root.
+* **Key Features:** Gesture Recording & Playback, 9-node visual **Flow Builder** (with conditional edges and ZIP export), **UI Recognition AI** (YOLOv11s + Accessibility + ML Kit OCR), **Visual Triggers** (native OpenCV template matching & moving-target prediction), **System Context** triggers (location, time, battery, Wi-Fi, app changes with 10 reusable actions), **Omni-Chat** (offline 171-Q&A FAQ, MiniLM NLU routing, RAG, guided walkthroughs), **Semantic Automation** (on-device GGUF/MediaPipe SLMs, local Ollama, or Cloud APIs), **Hardware Remote**, **Debugger**, **Excluded Apps / Banking Mode**, and encrypted **Backup & Restore**.
+* **Role:** Runs local Android automations directly and routes natural-language or cross-device commands either on-device or to the Desktop Agent over local Wi-Fi.
 
-### 2. 🖥️ [Autonion-Agent (Desktop Agent)](Autonion-Agent/README.md)
+### 2. 🖥️ [Autonion-Agent (Desktop Agent)](https://github.com/Autonion/Autonion-Agent/blob/main/README.md)
 A Flutter-based desktop application serving as the communication hub for your desktop environment.
-* **Key Features:** Zero-config mDNS discovery, local WebSocket Server bridge, bi-directional clipboard synchronization, Python-based native OS automation, and intelligent task routing.
-* **Role:** Receives agentic action requests from the Android app. It intelligently routes web-related tasks to the browser extension and native desktop tasks to its embedded Python backend.
+* **Key Features:** Zero-config mDNS discovery (`_myautomation._tcp`), local WebSocket server bridge, bi-directional clipboard synchronization, Python-based native OS automation, Hardware Remote execution, and hybrid AI inference (Ollama, Cloud API, or Web-Based).
+* **Role:** Receives commands from the Android app and routes web tasks to the desktop browser extension and native desktop tasks to its embedded Python backend.
 
-### 3. 🌐 [Autonion-Extension (Desktop Browser Extension)](Autonion-Extension/README.md)
+### 3. 🌐 [Autonion-Extension (Desktop Browser Extension)](https://github.com/Autonion/Autonion-Extension/blob/master/README.md)
 An AI-powered browser automation extension for Chromium-based desktop browsers.
-* **Key Features:** AI-driven DOM execution, seamless syncing with the Autonion ecosystem, and dedicated content scripts for interacting with LLM interfaces like ChatGPT and Gemini.
-* **Role:** Executes the semantic automation plans inside the browser DOM (e.g., clicking, typing, navigating) as requested by the Autonion-Agent.
+* **Key Features:** AI-driven DOM execution, local WebSocket syncing with Autonion-Agent, and dedicated content scripts for interacting with LLM interfaces like ChatGPT and Gemini.
+* **Role:** Executes semantic automation plans inside the desktop browser DOM (clicking, typing, navigating) as requested by `Autonion-Agent`.
 
-### 4. 📱🌐 [Autonion-Android-Extension (Mobile Browser Extension)](Autonion-Android-Extension/README.md)
-A Lemur Browser companion extension for Android devices.
-* **Key Features:** Semantic DOM snapshots extraction, local WebSocket relay, and LLM-driven execution within the mobile browser.
-* **Role:** Acts as a bridge on the Android device itself to allow the Automation Companion app to execute complex web interactions within the mobile browser.
+### 4. 📱🌐 [Autonion-Android-Extension (Mobile Browser Extension)](https://github.com/Autonion/Autonion-Android-Extension/blob/master/README.md)
+A companion browser extension for Android browsers that support WebExtensions (such as Lemur Browser; Automation Companion also supports Kiwi and Firefox Nightly).
+* **Key Features:** Semantic DOM snapshot extraction, local WebSocket relay, and LLM-driven execution inside the mobile browser.
+* **Role:** Bridges mobile web pages to **Automation Companion** so the Semantic Automation engine can act on DOM elements rather than relying solely on the accessibility tree.
 
 ---
 
 ## 🔗 How They Work Together
 
-1. **User Request:** You ask the **Automation Companion** (Android) via the Omni-Chatbot to perform a task (e.g., "Play my presentation on my PC" or "Log in to my email").
-2. **AI Processing:** The app's hybrid AI Engine (using a local LLM or a configured Cloud API, augmented with RAG/Langchain support) understands the intent and generates an agentic plan.
-3. **Task Routing:** 
-   * If it's a mobile task, it executes locally (using Accessibility, ScreenML, or the **Autonion-Android-Extension**).
-   * If it's a cross-device task, it communicates via local Wi-Fi to the **Autonion-Agent** (Desktop).
-4. **Desktop Execution:** The **Autonion-Agent** receives the command.
-   * Native tasks (e.g., opening PowerPoint, media controls) are handled by the embedded Python backend.
-   * Web tasks are forwarded to the **Autonion-Extension** (Desktop Browser), which manipulates the DOM to complete the task.
+1. **Direct or AI-Driven Input:** Run deterministic automations (gestures, visual flows, image triggers, system context rules, or Hardware Remote) directly on Android—or use **Omni-Chat** / **Semantic Automation** for natural-language tasks.
+2. **On-Device Routing & Inference:** Omni-Chat's on-device NLU classifier (heuristics + MiniLM embeddings) routes commands to instant actions, the offline FAQ/RAG store, the Android semantic agent (via on-device GGUF/MediaPipe SLM, LAN Ollama, or opt-in Cloud API), or a connected desktop.
+3. **Mobile Execution:** Android tasks execute locally via Accessibility Services, native OpenCV / YOLOv11s / OCR perception, or **Autonion-Android-Extension** for mobile web pages.
+4. **Desktop Execution:** Cross-device commands travel over local Wi-Fi to **Autonion-Agent**, which runs OS tasks via its Python backend or forwards browser DOM actions to **Autonion-Extension**.
 
 ## 🛠️ Tech Stack Highlights
-- **Android App:** Kotlin, Jetpack Compose, Room, TFLite, ML Kit, Langchain.
+- **Android App:** Kotlin, Jetpack Compose, Room, C++ / OpenCV (NDK), LiteRT (TFLite) / YOLOv11s, ML Kit OCR, ONNX Runtime (MiniLM), llama.cpp (GGUF), MediaPipe GenAI, LangChain4j, WebSockets.
 - **Desktop Agent:** Flutter, Dart, Python, mDNS, WebSockets.
 - **Browser Extensions:** JavaScript, Chrome Extension Manifest V3.
 
